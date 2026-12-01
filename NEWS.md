@@ -1,4 +1,6 @@
 # scales (development version)
+* `label_number()` keeps fractional labels such as 1.2M when only one break
+  uses a scale suffix (#517).
 * New `oob_censor_infinite()` function, which replaces only infinite values, `-Inf` and `Inf`, with `NA` (#429). 
 * Rename `pal_gradient_*` functions for consistency: Now `pal_gradient_seq` and `pal_gradient_div`
 * Argument `only_loose` added to `breaks_extended()` as a shortcut to implement labeling::extended(only.loose)
