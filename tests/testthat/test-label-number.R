@@ -137,6 +137,13 @@ test_that("accuracy computed on individual scales", {
   )
 })
 
+test_that("fractional labels keep precision when alone in their scale (#517)", {
+  x <- c(0, 400, 800, 1200) * 1e3
+  label <- label_comma(scale_cut = cut_short_scale())
+  expect_equal(label(x), c("0", "400K", "800K", "1.2M"))
+  expect_equal(label(c(-1.25e6, -1.25e6)), c("-1.25M", "-1.25M"))
+})
+
 test_that("zero and special values don't get units", {
   x <- c(0, NA, Inf, -Inf)
   expect_equal(
@@ -149,7 +156,7 @@ test_that("scale applied before scale_cut", {
   expect_equal(number(500, scale = 2, scale_cut = cut_short_scale()), "1K")
   expect_equal(
     number(c(0, 5e5, 1.2e6), scale = 1 / 1000, scale_cut = cut_short_scale()),
-    c("0", "500", "1K")
+    c("0", "500", "1.2K")
   )
 })
 

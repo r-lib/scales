@@ -408,10 +408,15 @@ number_options <- function(
 
 # Helpers -----------------------------------------------------------------
 
-precision <- function(x) {
+precision <- function(x, compare_to_integer = FALSE) {
   x <- unique(x)
   # ignore NA and Inf/-Inf
   x <- x[is.finite(x)]
+
+  # A lone scaled break has no neighbour in the same unit to compare to.
+  if (compare_to_integer && length(x) == 1) {
+    x <- unique(c(x, round(x)))
+  }
 
   if (length(x) <= 1) {
     return(1)
@@ -475,7 +480,9 @@ scale_cut <- function(x, breaks, scale = 1, accuracy = NULL, suffix = "") {
 
   suffix <- paste0(break_suffix, suffix)
   accuracy <- accuracy %||%
-    stats::ave(x * break_scale, break_scale, FUN = precision)
+    stats::ave(x * break_scale, break_scale, FUN = function(x) {
+      precision(x, compare_to_integer = TRUE)
+    })
 
   list(
     scale = break_scale,
