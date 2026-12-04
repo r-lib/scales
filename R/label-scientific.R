@@ -3,7 +3,8 @@
 #' @inherit label_number return params
 #' @param digits Number of digits to show before exponent.
 #' @param prefix,suffix Symbols to display before and after value.
-#' @param ... Other arguments passed on to [base::format()].
+#' @param ... Additional arguments to [base::format()]. See [base::prettyNum()]
+#'   for options such as `zero.print`. The labeller uses `scientific = TRUE`.
 #' @family labels for continuous scales
 #' @family labels for log scales
 #' @export

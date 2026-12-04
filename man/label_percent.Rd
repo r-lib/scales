@@ -101,6 +101,11 @@ rather than axes.
 \description{
 Label percentages (2.5\%, 50\%, etc)
 }
+\details{
+Additional number-formatting arguments in \code{...} follow \code{\link[=label_number]{label_number()}}.
+See \code{\link[base:prettyNum]{base::prettyNum()}} for options such as \code{drop0trailing} and
+\code{zero.print}.
+}
 \examples{
 \dontshow{if (requireNamespace("ggplot2", quietly = TRUE)) withAutoprint(\{ # examplesIf}
 library(ggplot2)
@@ -110,6 +115,9 @@ ggplot(mpg, aes(y = class, fill = drv)) +
 \dontshow{\}) # examplesIf}
 demo_continuous(c(0, 1))
 demo_continuous(c(0, 1), labels = label_percent())
+
+# Drop trailing decimal zeroes from percentages
+label_percent(accuracy = 0.1, drop0trailing = TRUE)(c(0.1, 0.125))
 
 # Use prefix and suffix to create your own variants
 french_percent <- label_percent(

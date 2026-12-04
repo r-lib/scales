@@ -69,7 +69,10 @@
 #'   label.
 #' @param trim Logical, if `FALSE`, values are right-justified to a common
 #'   width (see [base::format()]).
-#' @param ... Other arguments passed on to [base::format()].
+#' @param ... Additional arguments to [base::format()], such as `width`.
+#'   See [base::prettyNum()] for options such as `drop0trailing` and
+#'   `zero.print`. The labeller sets `nsmall` from `accuracy` and uses
+#'   `scientific = FALSE`.
 #' @export
 #' @examplesIf requireNamespace("ggplot2", quietly = TRUE)
 #' library(ggplot2)
