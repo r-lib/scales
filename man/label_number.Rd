@@ -101,7 +101,10 @@ label.}
 \item{trim}{Logical, if \code{FALSE}, values are right-justified to a common
 width (see \code{\link[base:format]{base::format()}}).}
 
-\item{...}{Other arguments passed on to \code{\link[base:format]{base::format()}}.}
+\item{...}{Additional arguments to \code{\link[base:format]{base::format()}}, such as \code{width}.
+See \code{\link[base:prettyNum]{base::prettyNum()}} for options such as \code{drop0trailing} and
+\code{zero.print}. The labeller sets \code{nsmall} from \code{accuracy} and uses
+\code{scientific = FALSE}.}
 
 \item{digits}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use \code{accuracy} instead.}
 }

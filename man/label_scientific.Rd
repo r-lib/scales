@@ -30,7 +30,8 @@ decimal point.  The default (\code{NULL}) retrieves the setting from the
 \item{trim}{Logical, if \code{FALSE}, values are right-justified to a common
 width (see \code{\link[base:format]{base::format()}}).}
 
-\item{...}{Other arguments passed on to \code{\link[base:format]{base::format()}}.}
+\item{...}{Additional arguments to \code{\link[base:format]{base::format()}}. See \code{\link[base:prettyNum]{base::prettyNum()}}
+for options such as \code{zero.print}. The labeller uses \code{scientific = TRUE}.}
 }
 \value{
 All \code{label_()} functions return a "labelling" function, i.e. a function that
