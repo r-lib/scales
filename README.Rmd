@@ -104,10 +104,9 @@ Scales colour palettes are used to power the scales in ggplot2, but you can use 
 ```{r}
 #| label: palettes
 #| fig-alt: >
-#|   A scatterplot created with base plot showing the relationship between
-#|   sepal length and sepal width in the Iris dataset. The points are coloured
-#|   according to species and `scales::pal_brewer()` is used to provide the
-#|   colours.
+#|   A base R scatterplot of sepal length against sepal width in the iris dataset.
+#|   The points are coloured by species using a palette from
+#|   `scales::pal_brewer()`.
 library(scales)
 # pull a list of colours from any palette
 pal_viridis()(4)

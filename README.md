@@ -104,7 +104,7 @@ par(mar = c(5, 5, 1, 1))
 plot(Sepal.Length ~ Sepal.Width, data = iris, col = Species, pch = 20)
 ```
 
-<img src="man/figures/README-palettes-1.png" alt="A scatterplot created with base plot showing the relationship between sepal length and sepal width in the Iris dataset. The points are coloured according to species and `scales::pal_brewer()` is used to provide the colours."  />
+<img src="man/figures/README-palettes-1.png" alt="A base R scatterplot of sepal length against sepal width in the iris dataset. The points are coloured by species using a palette from `scales::pal_brewer()`."  />
 
 scales also gives users the ability to define and apply their own custom
 transformation functions for repeated use.
