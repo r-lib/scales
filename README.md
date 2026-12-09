@@ -15,7 +15,7 @@ coverage](https://codecov.io/gh/r-lib/scales/graph/badge.svg)](https://app.codec
 One of the most difficult parts of any graphics package is scaling,
 converting from data values to perceptual properties. The inverse of
 scaling, making guides (legends and axes) that can be used to read the
-graph, is often even harder! The scales package provides the internal
+graph, is often even harder! The scales packages provides the internal
 scaling infrastructure used by
 [ggplot2](https://ggplot2.tidyverse.org/), and gives you tools to
 override the default breaks, labels, transformations and palettes.
@@ -37,9 +37,9 @@ pak::pak("r-lib/scales")
 ### Breaks and labels
 
 The most common use of the scales package is to control the appearance
-of axis and legend labels. Use a `breaks_` function to control how breaks
+of axis and legend labels. Use a `break_` function to control how breaks
 are generated from the limits, and a `label_` function to control how
-breaks are turned into labels.
+breaks are turned in to labels.
 
 ``` r
 library(ggplot2)
@@ -63,7 +63,7 @@ txhousing %>%
   )
 ```
 
-<img src="man/figures/README-labels-1.png" alt="A line plot created with ggplot2, showing property sales in Texas. The x scale uses `scales::breaks_width()` to place breaks every second year, and `scales::label_date()` to create a custom format for the labels. The y-scale uses `scales::label_number()` to reformat the labels with `scales::cut_short_scale()`."  />
+<img src="man/figures/README-labels-1.png" alt="A line plot created with ggplot2, showing property sales in Texas. The x scale uses `scales::break_width()` to place breaks every second year, and `scales::label_date()` to create a custom format for the labels. The y-scale uses `scales::label_number()` to reformat the labels with `scales::cut_short_scale()`."  />
 
 ``` r
 economics %>%
@@ -80,7 +80,7 @@ economics %>%
   )
 ```
 
-<img src="man/figures/README-unnamed-chunk-3-1.png" alt="A line plot created with ggplot2, showing personal expenses between 1967 and 1970. The x axis uses `scales::breaks_width()` to put a break every 3 months and `scales::label_date_short()` to only show the year on the first occurring break of that year. The y axis uses `scales::breaks_extended()` to request 8 breaks, though only 6 are ultimately provided, and `scales::label_dollar()` to format the label as a dollar value."  />
+<img src="man/figures/README-unnamed-chunk-3-1.png" alt="A line plot created with ggplot2, showing personal expenses between 1967 and 1970. The x axis uses `scales::break_width()` to put a break every 3 months and `scales::label_date_short()` to only show the year on the first occuring break of that year. The y axis uses `scales::breaks_extended()` to request 8 breaks, though only 6 are ultimately provided, and `scales::label_dollar()` to format the label as a dollar value."  />
 
 Generally, I don’t recommend running `library(scales)` because when you
 type (e.g.) `scales::label_` autocomplete will provide you with a list
@@ -104,7 +104,7 @@ par(mar = c(5, 5, 1, 1))
 plot(Sepal.Length ~ Sepal.Width, data = iris, col = Species, pch = 20)
 ```
 
-<img src="man/figures/README-palettes-1.png" alt="A base R scatterplot of sepal length against sepal width in the iris dataset. The points are coloured by species using a palette from `scales::pal_brewer()`."  />
+<img src="man/figures/README-palettes-1.png" alt="A scatterplot created with base plot showing the relationship between sepal length and sepal width in the Iris dataset. The points are coloured according to species and the `scales::pal_brewer()` are used to provide the colours."  />
 
 scales also gives users the ability to define and apply their own custom
 transformation functions for repeated use.
