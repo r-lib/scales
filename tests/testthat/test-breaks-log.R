@@ -11,6 +11,13 @@ test_that("behaves nicely when inputs are wacky", {
   expect_equal(breaks_log()(numeric(0)), numeric())
 })
 
+test_that("breaks_log gives a clear error for nonpositive limits", {
+  breaks <- breaks_log()
+
+  expect_error(breaks(c(0, 20)), "requires positive limits")
+  expect_error(breaks(c(-1, 20)), "requires positive limits")
+})
+
 test_that("use integer base powers when at least 3 breaks are within range", {
   base <- 10
   expect_equal(
