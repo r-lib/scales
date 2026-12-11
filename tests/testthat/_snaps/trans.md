@@ -10,6 +10,7 @@
     Condition
       Error in `as.transform()`:
       ! Could not find any function named `transform_x()` or `x_trans()`
+      i For a local custom transformation, pass the transformation object directly.
 
 # trans has useful print method
 
