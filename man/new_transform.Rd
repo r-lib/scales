@@ -77,6 +77,31 @@ function is applied on the un-transformed range of the data, and the
 well-formatted labels. Transformations may also include the derivatives of the
 transformation and its inverse, but are not required to.
 }
+\section{Custom transformations}{
+
+Pass the transformation object directly to a scale when you create it inside
+a function or a rendered document. When given a character name,
+\code{as.transform()} searches for the constructor through the scales namespace
+and its enclosing environments.
+}
+
+\examples{
+if (requireNamespace("ggplot2", quietly = TRUE)) {
+  local({
+    neglog <- new_transform(
+      "negative-log10",
+      transform = function(x) -log10(x),
+      inverse = function(x) 10^-x,
+      domain = c(1e-100, Inf)
+    )
+
+    ggplot2::ggplot(data.frame(x = c(0.1, 0.01), y = 1:2), ggplot2::aes(x, y)) +
+      ggplot2::geom_point() +
+      ggplot2::scale_x_continuous(transform = neglog)
+  })
+}
+
+}
 \seealso{
 \Sexpr[results=rd,stage=build]{scales:::seealso_transform()}
 }
