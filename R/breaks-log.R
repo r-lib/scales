@@ -5,6 +5,8 @@
 #' breaks which are integer multiples of integer powers of base. If that fails
 #' (which it can for very small ranges), we fall back to [extended_breaks()]
 #'
+#' Use [breaks_extended()] when the range includes zero or negative values.
+#'
 #' @details
 #' The algorithm starts by looking for a set of integer powers of `base` that
 #' cover the range of the data. If that does not generate at least `n - 2`
@@ -56,6 +58,14 @@ breaks_log <- function(n = 5, base = 10) {
     raw_rng <- suppressWarnings(range(x, na.rm = TRUE))
     if (any(!is.finite(raw_rng))) {
       return(numeric())
+    }
+
+    # A range containing only zero still returns a single break at zero.
+    if (raw_rng[1] <= 0 && any(raw_rng != 0)) {
+      cli::cli_abort(c(
+        "{.fun breaks_log} requires positive limits.",
+        i = "Use {.fun breaks_extended} for ranges that include zero or negative values."
+      ))
     }
 
     rng <- log(raw_rng, base = base)

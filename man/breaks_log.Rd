@@ -25,6 +25,8 @@ breaks which are integer multiples of integer powers of base. If that fails
 (which it can for very small ranges), we fall back to \code{\link[=extended_breaks]{extended_breaks()}}
 }
 \details{
+Use \code{\link[=breaks_extended]{breaks_extended()}} when the range includes zero or negative values.
+
 The algorithm starts by looking for a set of integer powers of \code{base} that
 cover the range of the data. If that does not generate at least \code{n - 2}
 breaks, we look for an integer between 1 and \code{base} that splits the interval
