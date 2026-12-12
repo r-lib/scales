@@ -60,6 +60,7 @@ reference:
     various helper functions.
   contents:
   - brewer_pal
+  - pal_fermenter
   - dichromat_pal
   - div_gradient_pal
   - gradient_n_pal
