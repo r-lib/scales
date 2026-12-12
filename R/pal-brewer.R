@@ -48,6 +48,53 @@ pal_brewer <- function(type = "seq", palette = 1, direction = 1) {
 #' @rdname pal_brewer
 brewer_pal <- pal_brewer
 
+#' Colour Brewer palettes for binned and continuous scales
+#'
+#' `pal_fermenter()` picks one Brewer colour for each bin. The number of input
+#' positions determines how many colours to pick. `pal_distiller()` builds a
+#' continuous gradient from seven colours of the selected Brewer palette.
+#'
+#' @inheritParams pal_brewer
+#' @param direction Use `-1` to reverse the Brewer order (the default) or
+#'   `1` to keep it.
+#' @param values Optional positions between 0 and 1 for the seven Brewer
+#'   colours. The colours are evenly spaced by default.
+#' @param space Colour space used for interpolation. Only `"Lab"` is supported.
+#' @return A function mapping numeric positions to colours.
+#' @seealso [pal_brewer()] for discrete palettes.
+#' @export
+#' @examples
+#' show_col(pal_fermenter(palette = "Blues")(seq(0, 1, length.out = 5)))
+#' show_col(pal_distiller("div", "RdBu")(seq(0, 1, length.out = 20)))
+pal_fermenter <- function(type = "seq", palette = 1, direction = -1) {
+  palette <- brewer_gradient_palette(type, palette, direction, "binned")
+  new_continuous_palette(function(x) palette(length(x)), "colour", na_safe = TRUE)
+}
+
+#' @rdname pal_fermenter
+#' @export
+pal_distiller <- function(
+  type = "seq",
+  palette = 1,
+  direction = -1,
+  values = NULL,
+  space = "Lab"
+) {
+  palette <- brewer_gradient_palette(type, palette, direction, "continuous")
+  pal_gradient_n(palette(7), values = values, space = space)
+}
+
+brewer_gradient_palette <- function(type, palette, direction, scale) {
+  type <- arg_match0(type, c("seq", "div", "qual"))
+  if (type == "qual") {
+    cli::cli_warn(c(
+      "Using a qualitative Brewer palette on a {scale} scale.",
+      "i" = "Choose {.code type = \"seq\"} or {.code type = \"div\"} for ordered colours."
+    ))
+  }
+  pal_brewer(type, palette, direction)
+}
+
 pal_name <- function(palette, type) {
   if (is.character(palette)) {
     if (!palette %in% unlist(brewer)) {
